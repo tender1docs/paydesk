@@ -59,8 +59,12 @@ Then, on the **myHE** side, add a route to its `deploy/Caddyfile` and recreate o
 paydesk.myhe.in {
     encode gzip zstd
     @api path /api/* /swagger /swagger/* /health
-    handle @api { reverse_proxy paydesk-api:8080 }
-    handle { reverse_proxy paydesk-frontend:80 }
+    handle @api {
+        reverse_proxy paydesk-api:8080
+    }
+    handle {
+        reverse_proxy paydesk-frontend:80
+    }
 }
 ```
 
