@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { ChevronDown, LogOut, LayoutGrid, Users } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ClipboardPlus, LogOut, LayoutGrid, Shield, Users } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { Avatar } from '@/components/ui';
 import { Wordmark } from '@/components/Brand';
@@ -31,18 +31,29 @@ export function AppLayout() {
       <header className="sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-4">
-            <a href={`${MYHE_URL}/dashboard`} title="Back to myHE" className="flex items-center">
+            <a href={`${MYHE_URL}/dashboard`} className="flex items-center">
               <Wordmark />
+            </a>
+            <a href={`${MYHE_URL}/dashboard`} title="Back to myHE"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-ink">
+              <ArrowLeft className="h-4 w-4 shrink-0" /><span className="hidden sm:inline">Back to myHE</span>
             </a>
             <span className="hidden h-6 w-px bg-line sm:block" />
             <a href="/" className="hidden text-[15px] font-semibold tracking-tight text-ink sm:block">Payment Desk</a>
             <nav className="hidden items-center gap-1 md:flex">
               <HubNavLink href={`${MYHE_URL}/dashboard`} icon={<LayoutGrid className="h-4 w-4" />}>Apps</HubNavLink>
               <HubNavLink href={`${MYHE_URL}/directory`} icon={<Users className="h-4 w-4" />}>People</HubNavLink>
+              {/* ponytail: shown to all; myHE gates /admin server-side. Real isPlatformAdmin gating comes with the token-bridge work. */}
+              <HubNavLink href={`${MYHE_URL}/admin`} icon={<Shield className="h-4 w-4" />}>Admin</HubNavLink>
             </nav>
           </div>
 
           <div className="flex items-center gap-1">
+            {/* ponytail: links to the hub's Add task; swap for the in-app task popover once the myHE token bridge lands. */}
+            <a href={`${MYHE_URL}/dashboard`} title="Add task"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-ink">
+              <ClipboardPlus className="h-4 w-4 shrink-0" /><span className="hidden sm:inline">Add task</span>
+            </a>
             <StatusClock />
             <div className="relative" onMouseLeave={() => setOpen(false)}>
             <button onClick={() => setOpen((v) => !v)}
