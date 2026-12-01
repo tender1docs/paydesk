@@ -1,14 +1,25 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { ArrowLeft, ChevronDown, LogOut } from 'lucide-react';
+import { ChevronDown, LogOut, LayoutGrid, Users } from 'lucide-react';
 import { useAuth } from '@/auth/AuthProvider';
 import { Avatar } from '@/components/ui';
+import { Wordmark } from '@/components/Brand';
+import { StatusClock } from '@/components/StatusClock';
 
-const MYHE_URL = (import.meta.env.VITE_MYHE_URL as string | undefined) || 'https://myhe.in';
+const MYHE_URL = ((import.meta.env.VITE_MYHE_URL as string | undefined) || 'https://myhe.in').replace(/\/$/, '');
 
 const ROLE_LABEL: Record<string, string> = {
   admin: 'Admin', uploader: 'Uploader', approver: 'Approver', viewer: 'Viewer',
 };
+
+/** myHE-hub nav. These live in the myHE app (separate origin), so they're plain links back to it. */
+function HubNavLink({ href, icon, children }: { href: string; icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <a href={href} className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-ink">
+      {icon}{children}
+    </a>
+  );
+}
 
 /** The myHE chrome: a sticky monochrome top bar (brand · back to myHE · user), with the desk below it. */
 export function AppLayout() {
@@ -19,18 +30,21 @@ export function AppLayout() {
     <div className="min-h-screen bg-canvas">
       <header className="sticky top-0 z-30 border-b border-line bg-white/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-5">
-            <a href="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-900 text-sm font-bold text-white">P</span>
-              <span className="text-[17px] font-bold tracking-tight text-ink">Payment Desk</span>
+          <div className="flex items-center gap-4">
+            <a href={`${MYHE_URL}/dashboard`} title="Back to myHE" className="flex items-center">
+              <Wordmark />
             </a>
-            <a href={`${MYHE_URL.replace(/\/$/, '')}/dashboard`} title="Back to myHE"
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-ink">
-              <ArrowLeft className="h-4 w-4 shrink-0" /><span className="hidden sm:inline">Back to myHE</span>
-            </a>
+            <span className="hidden h-6 w-px bg-line sm:block" />
+            <a href="/" className="hidden text-[15px] font-semibold tracking-tight text-ink sm:block">Payment Desk</a>
+            <nav className="hidden items-center gap-1 md:flex">
+              <HubNavLink href={`${MYHE_URL}/dashboard`} icon={<LayoutGrid className="h-4 w-4" />}>Apps</HubNavLink>
+              <HubNavLink href={`${MYHE_URL}/directory`} icon={<Users className="h-4 w-4" />}>People</HubNavLink>
+            </nav>
           </div>
 
-          <div className="relative" onMouseLeave={() => setOpen(false)}>
+          <div className="flex items-center gap-1">
+            <StatusClock />
+            <div className="relative" onMouseLeave={() => setOpen(false)}>
             <button onClick={() => setOpen((v) => !v)}
               className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 hover:bg-brand-50">
               <Avatar initials={user?.initials ?? '?'} className="h-8 w-8" />
@@ -59,6 +73,7 @@ export function AppLayout() {
                 </div>
               </>
             )}
+            </div>
           </div>
         </div>
       </header>

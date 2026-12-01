@@ -39,6 +39,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        // The myHE wordmark's flowing "my" — matches the shared hub topbar.
+        script: ['Allura', 'Segoe Script', 'cursive'],
       },
       borderRadius: {
         xl: '12px',
