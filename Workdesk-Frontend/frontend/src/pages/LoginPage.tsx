@@ -12,9 +12,9 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-canvas px-6">
       <div className="w-full max-w-sm rounded-2xl border border-line bg-white p-8 text-center shadow-card">
         <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-900 text-lg font-bold text-white">
-          W
+          P
         </div>
-        <h1 className="text-xl font-semibold text-ink">WorkDesk</h1>
+        <h1 className="text-xl font-semibold text-ink">Payment Desk</h1>
         <p className="mt-1 text-sm text-ink-muted">Payables &amp; receivables for the HE Group accounts team.</p>
         <button
           onClick={go}

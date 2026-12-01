@@ -139,7 +139,7 @@ function RoleChangedOverlay({ newRole, onContinue }: { newRole: Role; onContinue
         <h2 className="text-lg font-semibold text-ink">Your access level was updated</h2>
         <p className="mt-2 text-sm text-ink-soft">
           An administrator changed your role to <span className="font-semibold">{ROLE_LABEL[newRole]}</span>.
-          We&apos;ll take you back to your myHE dashboard — reopen WorkDesk to continue with your new access.
+          We&apos;ll take you back to your myHE dashboard — reopen Payment Desk to continue with your new access.
         </p>
         <button onClick={onContinue}
           className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-700">

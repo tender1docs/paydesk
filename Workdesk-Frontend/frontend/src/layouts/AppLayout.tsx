@@ -21,8 +21,8 @@ export function AppLayout() {
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-5">
             <a href="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-900 text-sm font-bold text-white">W</span>
-              <span className="text-[17px] font-bold tracking-tight text-ink">WorkDesk</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-900 text-sm font-bold text-white">P</span>
+              <span className="text-[17px] font-bold tracking-tight text-ink">Payment Desk</span>
             </a>
             <a href={`${MYHE_URL.replace(/\/$/, '')}/dashboard`} title="Back to myHE"
               className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-50 hover:text-ink">

@@ -1,8 +1,10 @@
 # WorkDesk — Project Guide
 
-WorkDesk is the HE Group accounts team's **payables & receivables desk** (`workdesk.myhe.in`) — the live
-replacement for the Excel "Monthly Payment Schedule" workbook. It is a **child app of the MyHE SSO hub**
-(`myhe.in`; separate repo), registered there as `workdesk` (roles Admin / Uploader / Approver / Viewer).
+Payment Desk is the HE Group accounts team's **payables & receivables desk** (`paydesk.myhe.in`) — the
+live replacement for the Excel "Monthly Payment Schedule" workbook. It is a **child app of the MyHE SSO
+hub** (`myhe.in`; separate repo), registered there as a NEW app **`paydesk`** (roles Admin / Uploader /
+Approver / Viewer), separate from and alongside the existing `workdesk` app. Internal code/folders are
+still named `Workdesk*` (isolated per container); the deployed identity is `paydesk`.
 
 ## Repository map
 - `Workdesk-Backend/` — .NET 8 Clean Architecture (`src/Workdesk.{Domain,Application,Infrastructure,Api}`), `Dockerfile`.
